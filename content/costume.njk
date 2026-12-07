@@ -9,20 +9,32 @@ permalink: /costume.html
 </div>
 <section>
   <div class="section-inner">
-    <p style="color:var(--ink-soft); max-width:640px; margin:0 auto 24px; text-align:center;">
-      発表会やコンクールで使用する衣装を、レンタルしております。<br>
-      詳しい情報が必要な方は、以下のお問い合わせフォームよりもしくはお電話までご連絡ください。
+    <p class="page-lead">
+      発表会やコンクールで使用する衣装を、レンタルしております。詳しい情報が必要な方は、以下のお問い合わせフォーム、またはお電話までご連絡ください。
     </p>
     <div class="cta-row" style="justify-content:center; margin-bottom:36px;">
-      <a class="btn btn-primary" href="{{ contact.formUrl }}" target="_blank" rel="noopener">Googleフォームへ進む</a>
+      <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLScF-2FUQRdKwQ_6m4cEstPg7bT9EELssP6tBvZlqZcGZ7VvWw/viewform?usp=header" target="_blank" rel="noopener">Googleフォームへ進む</a>
       <a class="btn btn-outline" href="tel:{{ contact.tel }}">{{ contact.tel }}</a>
     </div>
-    <div class="photo-grid">
-      {% for photo in costumePhotos %}
-      <div style="background-image:url('{{ photo }}'); background-size:cover; background-position:center;"></div>
-      {% else %}
-      <div>写真</div><div>写真</div><div>写真</div><div>写真</div>
+    <p class="costume-note">
+      着用イメージの一部に生成AIを使用しています。実物との乖離がないよう監修しておりますが、詳細なお写真や、照明に合わせたお写真などが必要な場合は、お気軽にお申し付けください。
+    </p>
+    <div class="costume-grid">
+      {% for c in costumeItems %}
+      <div class="costume-item{% if c.photos.length > 1 %} costume-item--multi{% endif %}">
+        <div class="costume-photos">
+          {% for p in c.photos %}
+          <div class="costume-photo" style="background-image:url('{{ p }}')" data-full="{{ p }}" role="button" tabindex="0" aria-label="拡大表示"></div>
+          {% endfor %}
+        </div>
+        <span class="costume-no">No.{{ loop.index }}</span>
+      </div>
       {% endfor %}
     </div>
   </div>
 </section>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" type="button" aria-label="閉じる">&times;</button>
+  <img class="lightbox-img" src="" alt="衣装の拡大画像">
+</div>

@@ -127,7 +127,7 @@ body.nav-open .nav-overlay{ opacity:1; pointer-events:auto; }
 body.nav-open .nav-panel{ transform:translateX(0); }
 body.nav-open{ overflow:hidden; }
 
-@media (max-width:760px){
+@media (max-width:1024px){
   nav.primary-nav{ display:none; }
   .menu-btn{ display:flex; }
   .nav-wrap{ justify-content:flex-start; gap:16px; }
@@ -142,8 +142,9 @@ body.nav-open{ overflow:hidden; }
   width:100%; height:40vh; max-height:400px;
   overflow:hidden;
   margin:0; padding:0;
-  display:flex; justify-content:center; align-items:center;
-  background:var(--white);
+  display:block;
+  background:var(--blush);
+  line-height:0;
 }
 .hero-image{
   height:100%; width:100%;
@@ -157,8 +158,22 @@ body.nav-open{ overflow:hidden; }
   .hero-image{ border-radius:0; }
 }
 .hero-text{
-  text-align:center; padding:20px 24px 48px;
+  text-align:center; padding:20px 24px 40px;
   background:var(--blush);
+  position:relative;
+}
+/* ピンクの最下部にレースを密着(白い隙間をなくす) */
+.hero-text::after{
+  content:"";
+  position:absolute;
+  left:0; right:0; top:100%;
+  height:65px;
+  background-image:url("../images/sozai/lace-border.png");
+  background-repeat:repeat-x;
+  background-position:center top;
+  background-size:auto 65px;
+  pointer-events:none;
+  opacity:0.9;
 }
 .eyebrow{
   display:inline-block;
@@ -170,6 +185,17 @@ body.nav-open{ overflow:hidden; }
 .eyebrow-image{
   display:block; margin:0 auto 11px;
   max-height:128px; width:auto;
+}
+.hero-catch{
+  font-family:'Shippori Mincho', serif;
+  color:var(--rose-deep);
+  font-size:clamp(1.3rem, 3.2vw, 1.9rem);
+  font-weight:500; letter-spacing:0.04em; line-height:1.6;
+  text-align:center;
+  margin:-18px auto 22px;
+}
+@media (max-width:600px){
+  .hero-catch{ font-size:1.15rem; margin:-14px auto 18px; }
 }
 .hero h1{
   font-size:clamp(2.1rem, 5vw, 3.4rem);
@@ -217,9 +243,34 @@ body.nav-open{ overflow:hidden; }
 }
 .page-header h1{ font-size:clamp(1.7rem,4vw,2.3rem); font-weight:600; }
 .page-header .kicker{ margin-bottom:14px; }
+.page-lead{
+  font-size:clamp(0.82rem, 2.2vw, 0.95rem);
+  line-height:1.95; color:var(--ink-soft);
+  max-width:660px; margin:0 auto 24px; text-align:center;
+}
 
 /* ---------- Sections ---------- */
 section{ padding:56px 24px; }
+
+/* === セクション境界のレース(スカラップ1枚・上端のみ) === */
+section{ position:relative; }
+section::before{
+  content:"";
+  position:absolute;
+  top:0; left:0; right:0;
+  height:65px;
+  background-image:url("../images/sozai/lace-border.png");
+  background-repeat:repeat-x;
+  background-position:center top;
+  background-size:auto 65px;
+  pointer-events:none;
+  opacity:0.9;
+}
+/* ヒーローには出さない */
+.hero::before{ display:none; }
+/* ヒーロー直後の講師セクションは上端レースを出さない(hero-text::afterに任せる) */
+#teacher::before{ display:none; }
+#teacher{ padding-top:36px; }
 .section-inner{ max-width:1080px; margin:0 auto; }
 .section-alt{ background:var(--blush); }
 .kicker{
@@ -232,23 +283,70 @@ h2.section-title{
 }
 
 /* 先生紹介 */
-.teacher-grid{ display:grid; grid-template-columns:280px 1fr; gap:48px; align-items:start; }
+/* ===== 講師紹介(刷新) ===== */
+.teacher-grid{ display:grid; grid-template-columns:300px 1fr; gap:56px; align-items:start; }
 .teacher-photo{
-  border-radius:12px;
+  position:relative;
+  border-radius:4px;
   overflow:hidden;
+  box-shadow:0 18px 40px -18px rgba(169,103,122,0.45);
+}
+.teacher-photo::after{
+  content:"";
+  position:absolute; inset:0;
+  border:1px solid rgba(255,255,255,0.6);
+  border-radius:4px;
+  pointer-events:none;
 }
 .teacher-photo img{ width:100%; height:auto; display:block; }
-.teacher-name{ font-size:1.3rem; font-weight:600; margin-bottom:6px; }
-.teacher-role{ color:var(--rose-deep); font-size:0.88rem; margin-bottom:20px; letter-spacing:0.04em;}
-.teacher-bio p{ color:var(--ink-soft); margin-bottom:14px; }
-.strength-list{
-  list-style:none; display:flex; flex-wrap:wrap; gap:10px;
-  margin-bottom:22px;
+
+.teacher-role{
+  color:var(--rose-deep); font-size:0.78rem;
+  letter-spacing:0.28em; font-weight:600;
+  margin:8px 0 6px; text-transform:uppercase;
 }
-.strength-list li{
-  font-size:0.82rem; font-weight:500; color:var(--rose-deep);
-  background:var(--blush); border:1px solid var(--blush-deep);
-  padding:7px 14px; border-radius:999px;
+.teacher-name{
+  font-family:'Shippori Mincho', serif;
+  font-size:clamp(1.5rem, 3vw, 1.9rem);
+  font-weight:600; letter-spacing:0.04em;
+  margin:0 0 22px; color:var(--ink);
+  line-height:1.3;
+}
+/* 強みカード(主役) */
+.strength-cards{
+  list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:repeat(2,1fr);
+  column-gap:28px; row-gap:0;
+}
+.strength-card{
+  padding:17px 2px;
+  border-bottom:1px solid var(--blush-deep);
+}
+/* 最終行の下線を消す(2列なので下2つ) */
+.strength-card:nth-last-child(1),
+.strength-card:nth-last-child(2){ border-bottom:none; }
+.strength-text{
+  font-size:0.95rem; font-weight:500; color:var(--ink);
+  line-height:1.55; letter-spacing:0.01em;
+}
+
+/* 経歴 */
+.teacher-history{
+  max-width:860px; margin:32px auto 0;
+}
+.teacher-history p{
+  color:var(--ink-soft); margin:0 0 15px; line-height:1.95;
+  font-size:0.9rem;
+}
+.teacher-history p:last-child{ margin-bottom:0; }
+
+@media (max-width:760px){
+  .teacher-grid{ grid-template-columns:1fr; gap:28px; }
+  .teacher-photo{ max-width:260px; margin:0 auto; }
+  .teacher-bio{ text-align:center; }
+  .strength-cards{ grid-template-columns:1fr; }
+  .strength-card:nth-last-child(2){ border-bottom:1px solid var(--blush-deep); }
+  .strength-card:last-child{ border-bottom:none; }
 }
 
 /* クラス紹介 */
@@ -414,3 +512,123 @@ footer .logo span{ color:var(--rose); }
   html{ scroll-behavior:auto; }
   *{ transition:none !important; }
 }
+
+/* === スクロールで徐々にフォーカス(控えめなフェードイン) === */
+.reveal{
+  opacity:0;
+  transform:translateY(12px);
+  filter:blur(0.8px);
+  transition:opacity 0.9s ease, transform 0.9s ease, filter 0.9s ease;
+  will-change:opacity, transform, filter;
+}
+.reveal.is-visible{
+  opacity:1;
+  transform:none;
+  filter:none;
+}
+/* JS無効時・モーション苦手な人には演出をかけず、必ず見える状態に */
+.no-js .reveal{ opacity:1; transform:none; filter:none; transition:none; }
+@media (prefers-reduced-motion: reduce){
+  .reveal{ opacity:1; transform:none; filter:none; transition:none; }
+}
+
+/* ===== 生徒・保護者の声 ===== */
+.voice-grid{
+  display:grid; grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+.voice-card{
+  margin:0; padding:28px 26px;
+  background:var(--white);
+  border-radius:8px;
+  border:1px solid var(--blush-deep);
+}
+.voice-card blockquote{
+  margin:0 0 16px; padding:0;
+  font-size:0.95rem; line-height:1.95; color:var(--ink);
+}
+.voice-card figcaption{
+  font-size:0.82rem; color:var(--rose-deep);
+  letter-spacing:0.04em; text-align:right;
+}
+.voice-hidden{ display:none; }
+.voice-grid.is-open .voice-hidden{ display:block; }
+.voice-more-wrap{ text-align:center; margin-top:28px; }
+@media (max-width:760px){
+  .voice-grid{ grid-template-columns:1fr; }
+}
+
+/* ===== 衣装レンタル ギャラリー ===== */
+.costume-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(170px, 1fr));
+  grid-auto-flow:dense;
+  gap:12px;
+}
+.costume-item{
+  display:flex; flex-direction:column; gap:7px;
+}
+.costume-item--multi{
+  grid-column:span 2;
+}
+.costume-photos{
+  display:grid; grid-template-columns:1fr; gap:4px;
+}
+.costume-item--multi .costume-photos{
+  grid-template-columns:1fr 1fr;
+}
+.costume-no{
+  text-align:center;
+  font-size:0.8rem; font-weight:600;
+  color:var(--rose-deep); letter-spacing:0.06em;
+}
+.costume-photo{
+  aspect-ratio:1;
+  background-size:cover; background-position:center;
+  background-color:var(--blush);
+  border-radius:var(--radius);
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.costume-photo:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 24px -12px rgba(169,103,122,0.45);
+}
+@media (max-width:600px){
+  .costume-grid{ grid-template-columns:repeat(2, 1fr); gap:8px; }
+  .costume-item--multi{ grid-column:span 2; }
+}
+
+.costume-note{
+  max-width:720px; margin:0 auto 24px;
+  font-size:0.8rem; line-height:1.85; color:var(--ink-soft);
+  text-align:center;
+  background:var(--blush); border-radius:var(--radius);
+  padding:14px 20px;
+}
+@media (max-width:600px){ .costume-note{ font-size:0.75rem; padding:12px 14px; } }
+
+/* ===== ライトボックス ===== */
+.costume-photo{ cursor:pointer; }
+.lightbox{
+  position:fixed; inset:0; z-index:200;
+  display:none; align-items:center; justify-content:center;
+  padding:24px;
+  background:rgba(43,37,41,0.55);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+}
+.lightbox.is-open{ display:flex; }
+.lightbox-img{
+  max-width:92vw; max-height:88vh;
+  border-radius:10px; object-fit:contain;
+  box-shadow:0 24px 70px -24px rgba(0,0,0,0.6);
+  animation:lb-in .25s ease;
+}
+@keyframes lb-in{ from{ opacity:0; transform:scale(0.96);} to{ opacity:1; transform:none;} }
+.lightbox-close{
+  position:absolute; top:18px; right:24px;
+  font-size:2.2rem; line-height:1; color:#fff;
+  background:none; border:none; cursor:pointer;
+  opacity:0.85; transition:opacity .2s;
+}
+.lightbox-close:hover{ opacity:1; }
+@media (prefers-reduced-motion: reduce){ .lightbox-img{ animation:none; } }

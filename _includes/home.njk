@@ -7,30 +7,59 @@ layout: base.njk
   </div>
   <div class="hero-text">
     <img src="images/sozai/welcome.png" alt="WELCOME" class="eyebrow-image">
+    <p class="hero-catch">“好き”を、一生ものの美しさに。</p>
     <div class="lead">{{ content | safe }}</div>
   </div>
 </section>
 
 <section id="teacher">
-  <div class="section-inner">
+  <div class="section-inner reveal">
     <span class="kicker">TEACHER</span>
     <h2 class="section-title">講師紹介</h2>
+
     <div class="teacher-grid">
-      <div class="teacher-photo"><img src="images/senseipicture/senseipicture.png" alt="{{ teacher.name }}"></div>
-      <div class="teacher-bio">
-        <div class="teacher-name">{{ teacher.name }}</div>
-        <div class="teacher-role">{{ teacher.role }}</div>
-        <ul class="strength-list">
-          {% for s in teacher.strengths %}<li>{{ s }}</li>{% endfor %}
-        </ul>
-        {% for p in teacher.bio %}<p>{{ p }}</p>{% endfor %}
+      <div class="teacher-photo">
+        <img src="images/senseipicture/senseipicture.png" alt="{{ teacher.name }}">
       </div>
+      <div class="teacher-bio">
+        <p class="teacher-role">{{ teacher.role }}</p>
+        <h3 class="teacher-name">{{ teacher.name }}</h3>
+        <ul class="strength-cards">
+          {% for s in teacher.strengths %}
+          <li class="strength-card">
+            <span class="strength-text">{{ s }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="teacher-history reveal">
+      {% for p in teacher.bio %}<p>{{ p }}</p>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="voices" class="section-alt">
+  <div class="section-inner reveal">
+    <span class="kicker">VOICES</span>
+    <h2 class="section-title">生徒・保護者の声</h2>
+    <div class="voice-grid">
+      {% for v in voices %}
+      <figure class="voice-card{% if not v.initial %} voice-hidden{% endif %}">
+        <blockquote>{{ v.text }}</blockquote>
+        <figcaption>— {{ v.author }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    <div class="voice-more-wrap">
+      <button type="button" class="btn btn-outline voice-more-btn" aria-expanded="false">もっと見る</button>
     </div>
   </div>
 </section>
 
 <section id="classes" class="section-alt">
-  <div class="section-inner">
+  <div class="section-inner reveal">
     <span class="kicker">CLASSES</span>
     <h2 class="section-title">クラス紹介</h2>
     <div class="class-grid">
@@ -45,7 +74,7 @@ layout: base.njk
 </section>
 
 <section id="schedule">
-  <div class="section-inner">
+  <div class="section-inner reveal">
     <span class="kicker">SCHEDULE</span>
     <h2 class="section-title">スケジュール</h2>
     {% for s in scheduleGrid %}
@@ -75,7 +104,7 @@ layout: base.njk
 </section>
 
 <section id="access" class="section-alt">
-  <div class="section-inner">
+  <div class="section-inner reveal">
     <span class="kicker">ACCESS</span>
     <h2 class="section-title">アクセス</h2>
     {% for a in access %}
@@ -95,7 +124,7 @@ layout: base.njk
 </section>
 
 <section id="contact">
-  <div class="section-inner" style="display:flex; justify-content:center;">
+  <div class="section-inner reveal" style="display:flex; justify-content:center;">
     <div class="contact-box">
       <span class="kicker">CONTACT</span>
       <h2 class="section-title" style="margin:0 auto 20px;">お問い合わせ</h2>
