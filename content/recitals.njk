@@ -11,10 +11,15 @@ permalink: /recitals.html
   <div class="section-inner">
     <div class="photo-grid">
       {% for photo in recitalPhotos %}
-      <div style="background-image:url('{{ photo }}'); background-size:cover; background-position:center;"></div>
+      <div class="rp-photo" style="background-image:url('{{ photo }}'); background-size:cover; background-position:center;" data-full="{{ photo }}" role="button" tabindex="0" aria-label="拡大表示"></div>
       {% else %}
       <div>写真未登録</div>
       {% endfor %}
     </div>
   </div>
 </section>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" type="button" aria-label="閉じる">&times;</button>
+  <img class="lightbox-img" src="" alt="発表会写真の拡大画像">
+</div>

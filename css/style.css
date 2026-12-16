@@ -632,3 +632,4 @@ footer .logo span{ color:var(--rose); }
 }
 .lightbox-close:hover{ opacity:1; }
 @media (prefers-reduced-motion: reduce){ .lightbox-img{ animation:none; } }
+[data-full]{ cursor:pointer; }
