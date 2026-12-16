@@ -1,0 +1,20 @@
+---
+layout: base.njk
+title: よくあるご質問
+permalink: /faq.html
+---
+<div class="page-header">
+  <span class="kicker">FAQ</span>
+  <h1>よくあるご質問</h1>
+  <p class="page-lead">はじめての方からよくいただくご質問をまとめました。ご不明な点はお気軽にお問い合わせください。</p>
+</div>
+<section>
+  <div class="section-inner faq-list">
+    {% for item in faq %}
+    <details class="faq-item">
+      <summary>{{ item.q }}</summary>
+      <div class="faq-a">{{ item.a | safe }}</div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
