@@ -163,7 +163,7 @@
       document.body.style.overflow = '';
       img.src = '';
     }
-    document.querySelectorAll('.costume-photo').forEach(function(el){
+    document.querySelectorAll('[data-full]').forEach(function(el){
       el.addEventListener('click', function(){
         var s = el.getAttribute('data-full'); if(s) openLb(s);
       });
