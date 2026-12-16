@@ -250,7 +250,7 @@ body.nav-open{ overflow:hidden; }
 }
 
 /* ---------- Sections ---------- */
-section{ padding:56px 24px; }
+section{ padding:92px 24px 56px; }
 
 /* === セクション境界のレース(スカラップ1枚・上端のみ) === */
 section{ position:relative; }
@@ -506,7 +506,7 @@ footer .logo span{ color:var(--rose); }
 
 @media (max-width:760px){
   .teacher-grid, .access-grid{ grid-template-columns:1fr; }
-  section{ padding:64px 20px; }
+  section{ padding:88px 20px 64px; }
 }
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior:auto; }
